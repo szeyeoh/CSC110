@@ -1,0 +1,230 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath}
+\usepackage{amsfonts}
+\usepackage{amssymb}
+\usepackage{amsthm}
+\usepackage[utf8]{inputenc}
+\usepackage[margin=0.75in]{geometry}
+
+\title{CSC110 Fall 2026 Assignment 3: Number Theory and Cryptography}
+\author{Yeoh Sheng Ze}
+\date{\today}
+
+\begin{document}
+\maketitle
+
+
+\section*{Part 1: Proofs}
+
+\begin{enumerate}
+\item[1.] Statement to prove:
+$\forall a, b, k, m, n \in \mathbb{Z},~
+\big(n > 0 \land a \equiv b \pmod n \big) \Rightarrow
+a + kn \equiv b + mn \pmod n$
+
+\begin{proof}
+Let $a, b, k, m, n \in \mathbb{Z}$. Assume that $n > 0$ and $a \equiv b \pmod n$.
+
+By definition of modular equivalence, $n \mid (a - b)$, and by definition of
+divisibility there exists $k_1 \in \mathbb{Z}$ such that
+\[
+a - b = k_1 n.
+\]
+
+Consider:
+\begin{align*}
+(a + kn) - (b + mn)
+  &= (a - b) + kn - mn \\
+  &= k_1 n + (k - m) n \\
+  &= (k_1 + k - m)\, n.
+\end{align*}
+
+Since $k_1, k, m \in \mathbb{Z}$, $k_1 + k - m \in \mathbb{Z}$. 
+By definition of divisibility,  (\big(a + kn) - (b + mn)\big) is divisible by n , and therefore we have that
+\[
+a + kn \equiv b + mn \pmod n,
+\]
+as required.
+\end{proof}
+
+\newpage
+
+\item[2.] Statement to prove:
+$\forall a, b, n \in \mathbb{Z},~
+\big(n > 0 \land \gcd(a, n) = 1 \land b \equiv a \pmod n \big) \Rightarrow
+\gcd(b, n) = 1$
+
+\begin{proof}
+
+Let $a, b, n \in \mathbb{Z}$. Assume $n > 0$, $\gcd(a, n) = 1$, and $b \equiv a \pmod n$.
+
+Since $\gcd(a, n) = 1$, by GCD Characterization Theorem, there exist
+$p, q \in \mathbb{Z}$ such that
+\[
+pa + qn = 1.
+\]
+
+Since $b \equiv a \pmod n$, by definition of modular equivalence, there exists $k_1 \in \mathbb{Z}$ such that $b - a = k_1 n$,
+and so $a = b - k_1 n$.
+
+Now we substitute $a = b - k_1 n$ into the equation above:
+\begin{align*}
+p(b - k_1 n) + qn &= 1 \\
+pb - p k_1 n + qn &= 1 \\
+pb + (q - p k_1)\, n &= 1.
+\end{align*}
+
+Since $p, q, k_1 \in \mathbb{Z}$, then $q - p k_1 \in \mathbb{Z}$. So $pb + (q - p k_1)\, n$ is a valid linear combination, and 1 is a linear combination of b and n
+
+By GCD Characterization Theorem, $\gcd(b, n)$ is the smallest positive integer produced in linear combination form. Since $1$ is the smallest positive integer expressed as a linear combination of b and n, $\gcd(b, n) = 1$, as needed.
+\end{proof}
+
+\newpage
+
+\item[3.] Statement to prove:
+Let $p$ and $q$ be distinct primes, let $n = pq$, and let $\varphi(n) = (p - 1)(q - 1)$.
+Let $e, d \in \mathbb{Z}^+$ and assume that $ed \equiv 1 \pmod{\varphi(n)}$.
+Prove that for all $x \in \mathbb{Z}$, if $\gcd(x, n) = 1$, then
+\[
+(x^e)^d \equiv x \pmod n.
+\]
+
+\begin{proof}
+Let $x \in \mathbb{Z}$ and assume $\gcd(x, n) = 1$.
+
+Since $ed \equiv 1 \pmod{\varphi(n)}$,by definition of modular equivalence there exists
+$k \in \mathbb{Z}$ such that
+\begin{align*}
+ed - 1 = k \cdot \varphi(n) \\
+ed = k \cdot \varphi(n) + 1.
+\end{align*}
+Since $e, d \in \mathbb{Z}^+$, we have $ed \geq 1$ and therefore
+$ed - 1 \geq 0$. \\
+Since $p$ and $q$ are distinct primes, $p - 1 \geq 1$ and $q - 1 \geq 1$,
+so $\varphi(n) = (p-1)(q-1) > 0$. \\
+Since $k \cdot \varphi(n) = ed - 1 \geq 0$ and
+$\varphi(n) > 0$ it follows that $k \geq 0$.
+
+LHS:
+\begin{align*}
+(x^e)^d &= x^{ed} \\
+&= x^{k \varphi(n) + 1} \\
+&= x \cdot x^{k \varphi(n)} \\
+&= x \cdot \left( x^{\varphi(n)} \right)^{k}.
+\end{align*}
+
+Since $\gcd(x, n) = 1$, Euler's Theorem gives
+\[
+x^{\varphi(n)} \equiv 1 \pmod n.
+\]
+
+Then we raise both sides by power $k$:
+\[
+\left( x^{\varphi(n)} \right)^{k} \equiv 1^{k} = 1 \pmod n,
+\]
+and multiplying both sides by $x$:
+\[
+x \cdot \left( x^{\varphi(n)} \right)^{k} \equiv x \pmod n 
+\]
+
+Since $x \cdot \left( x^{\varphi(n)} \right)^{k} = (x^e)^d$
+\[
+(x^e)^d \equiv x \pmod n,
+\]
+as required.
+\end{proof}
+\end{enumerate}
+
+
+\newpage
+
+\section*{Part 2: Block-Based RSA}
+
+Complete this part in the provided \texttt{a3\_part2.py} starter file.
+Do \textbf{not} include your solutions in this file.
+
+\section*{Part 3: Digital Signatures}
+
+\subsection*{Part (a): Introduction}
+
+Complete this part in the provided \texttt{a3\_part3.py} starter file.
+Do \textbf{not} include your solutions in this file.
+
+\subsection*{Part (b): Generalizing the message digests}
+
+Complete most of this part in the provided \texttt{a3\_part3.py} starter file.
+Do \textbf{not} include your solutions in this file, \emph{except} for the following two questions:
+
+\begin{enumerate}
+
+\item[3b.]
+
+\begin{verbatim}
+def find_collision_len_times_sum(message: str) -> str:
+    for i in range(len(message) - 1):
+        if message[i] != message[i + 1]:
+            chars = list(message)  
+            chars[i], chars[i + 1] = chars[i + 1], chars[i]
+            return ''.join(chars)
+
+    return chr(ord(message[0]) + 1) + chr(ord(message[0]) - 1) + message[2:] 
+\end{verbatim}
+
+\noindent
+\textbf{Explanation.}
+As an overview, I create a new message by switching positions of characters in the message and changing the first 2 letters.
+
+The digest \texttt{len\_times\_sum} has 2 properties that I have to adhere to: one is the length, the other is the sum of ASCII values of the characters. 
+
+In order to abide by these 2 properties as simple as possible, I would just interswitch position of adjacent characters in the message. This helps to preserve the sum of ASCII values as well as maintain the length of the message without changing anything else. 
+
+In case you noticed, I put\texttt{ chars = list(message)} because strings are immutable. Hence, characters in message are copied into a list and then rearranged. 
+
+However, this method fails when every character in the message is identical. Therefore, as a preventive measure, the first and second character is replaced with another character to ensure message contains at least 3 different characters. The rest of the message is unchanged with \texttt{message[2:]}.
+
+\newpage
+
+\item[4b.]
+
+\begin{verbatim}
+def find_collision_ascii_to_int(public_key: tuple[int, int], message: str) -> str:
+    n = public_key[0]
+    new_m = ascii_to_int(message) + n
+    return ''.join([chr(d) for d in a3_part2.int_to_base128(new_m)])
+\end{verbatim}
+
+\noindent
+\textbf{Explanation.}
+As an overview, I am turning the message into an integer, add $n$ to that integer, and turn the result back into a string.
+The message digest is obtained through a series of steps. It starts with
+\texttt{ascii\_to\_int}, which takes the \texttt{ord} value of every character in the message
+and reads the whole list as a single base-128 number, with the first character as the most
+significant digit. 
+
+For example, \texttt{'hello'} has \texttt{ord} values $104, 101, 108, 108, 111$, giving
+$m = 104 \cdot 128^4 + 101 \cdot 128^3 + 108 \cdot 128^2 + 108 \cdot 128 + 111 = 28130883183$.
+Base 128 is used because every ASCII character has an \texttt{ord} value below 128, so each
+character fits into one digit. The digest is then $m$ taken modulo $n$, where
+$n = pq$ is the modulus from the public key. So the digest depends on the message only
+through the value of $m$ modulo $n$.
+
+Now recall Question 1 from Part 1, which I proved above:
+\[
+\forall a, b, j, k, n \in \mathbb{Z},~
+\big(n > 0 \land a \equiv b \pmod n \big) \Rightarrow
+a + jn \equiv b + kn \pmod n .
+\]
+Since $m \equiv m \pmod n$, I applied this theorem in this situation with $a = b = m$, $j = 1$ and $k = 0$, which gives
+\[
+m' \;=\; m + n \;\equiv\; m + 0 \cdot n \;=\; m \pmod n .
+\]
+By adding $n$ to the integer $m$, a new integer $m'$ is produced and it leaves the same remainder when
+divided by $n$. As a result, both integers, although distinct, have the same digest and same signature.
+
+Because $n > 0$, we have $m' \neq m$. The two integers are distinct, and hence they represent two distinct strings.
+
+The last step is just converting m' into a string. Since it has to be converted into a base-128 number then a ASCII character, I reuse the \texttt{int\_to\_base128} function so it returns the base-128 digits with the units digit last. Since the characters already appear in order, I only need to turn each digit back into a
+character with \texttt{chr} and join them into a string.
+
+\end{enumerate}
+\end{document}
