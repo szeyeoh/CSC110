@@ -159,9 +159,17 @@ class FoodDeliverySystem:
             return True
     def place_order(self, order: Order) -> bool:
         """Try to add an order to this system. Do NOT add the order if no couriers are available (i.e., are already assigned orders).
-- If a courier is available, add the order and ass
-it a courier, and return True.
-- Otherwise, do not add the order, and return Fals
-Preconditions:
-- order not in self._orders
-"""
+            - If a courier is available, add the order and assign it a courier, and return True.
+            - Otherwise, do not add the order, and return False.
+        Preconditions:
+        - order not in self._orders
+        """
+        available_couriers = [courier for courier in self._couriers.values() if courier.current_order is None]
+        if not available_couriers:
+            return False
+        else:
+            assigned_courier = available_couriers[0]
+            order.courier = assigned_courier
+            assigned_courier.current_order = order
+            self._orders.append(order)
+            return True
