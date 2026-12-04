@@ -1,0 +1,127 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath}
+\usepackage{amsfonts}
+\usepackage{amsthm}
+\usepackage[utf8]{inputenc}
+\usepackage[margin=0.75in]{geometry}
+
+\title{CSC110 Fall 2026 Assignment 4: Running Time, Loop Reasoning, and Proof by Contradiction}
+\author{TODO: FILL IN YOUR NAME HERE}
+\date{\today}
+
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\cO}{\mathcal{O}}
+\newcommand{\floor}[1]{\left\lfloor #1 \right\rfloor}
+\newcommand{\ceil}[1]{\left\lceil #1 \right\rceil}
+
+\begin{document}
+\maketitle
+
+\section*{Part 1: Running-Time Analysis}
+
+\begin{enumerate}
+\item[1.]
+Function to analyze:
+
+\begin{verbatim}
+def f1(n: int) -> int:
+    """Precondition: n >= 0"""
+    total = 0
+
+    for i in range(0, n):  # Loop 1
+        total += i ** 2
+
+    for j in range(0, total):  # Loop 2
+        print(j)
+
+    return total
+\end{verbatim}
+
+TODO: Write your running-time analysis here.
+
+\newpage
+
+\item[2.]
+Function to analyze:
+
+\begin{verbatim}
+def f2(lst: list) -> None:
+    length = len(lst)
+    i = 0
+    while i ** 2 < length:
+        if i not in lst:
+            lst.insert(0, i)
+        i = i + 1
+\end{verbatim}
+
+TODO: Write your running-time analysis here.
+\end{enumerate}
+
+\newpage
+
+\section*{Part 2: Preconditions, Postconditions, and Loop Invariants}
+
+\begin{enumerate}
+\item[1.]
+
+\begin{enumerate}
+\item[a.]
+TODO: State the precondition for \texttt{coprime\_to\_2\_and\_3}.
+
+\item[b.]
+TODO: Explain why this precondition is needed for the implementation to be correct.
+
+\item[c.]
+TODO: State a precise postcondition for \texttt{coprime\_to\_2\_and\_3}.
+
+\item[d.]
+TODO: Write the loop accumulation table for \texttt{coprime\_to\_2\_and\_3(20)}.
+
+\item[e.]
+TODO: Explain why the returned value for \texttt{coprime\_to\_2\_and\_3(20)} satisfies the
+postcondition.
+\end{enumerate}
+
+\item[2.]
+TODO: Write four loop invariants for the while loop in \texttt{coprime\_to\_2\_and\_3}.
+Your loop invariants should capture the four facts listed in the handout.
+
+\item[3.]
+\begin{enumerate}
+\item[a.]
+Complete this part in the provided \texttt{a4\_part2.py} starter file.
+Do \textbf{not} include your solution in this file.
+
+\item[b.]
+TODO: Explain how the precondition, loop invariants, and loop termination help establish the
+postcondition when the loop ends.
+You do not need to prove that the loop invariants are maintained by the loop body.
+\end{enumerate}
+
+\item[4.]
+Complete this part in the provided \texttt{a4\_part2.py} starter file.
+Do \textbf{not} include your solution in this file.
+
+\item[5.]
+Complete this part in the provided \texttt{a4\_part2.py} starter file.
+Do \textbf{not} include your solution in this file.
+\end{enumerate}
+
+\newpage
+
+\section*{Part 3: Proof By Contradiction}
+
+\begin{enumerate}
+\item[1.]
+Statement to prove:
+
+There do not exist integers $x$ and $y$ such that $x^2 = 4y + 2$.
+
+\begin{proof}
+TODO: Write your proof here.
+\end{proof}
+\end{enumerate}
+
+\end{document}
